@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" role="img" aria-labelledby="t"><title id="t">ER diagram of the people who work at the pharmacy</title><defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#0997ff"/><stop offset=".1" stop-color="#0053ee"/><stop offset=".88" stop-color="#0060f5"/><stop offset="1" stop-color="#003cb4"/></linearGradient></defs><style>text{font-family:Tahoma,Verdana,Geneva,sans-serif;fill:#111}
+.e{fill:#fff;stroke:#0a4fd0;stroke-width:2}.sh{fill:#0002}.n{fill:#fff;font-size:16px;font-weight:700}.a{font-size:16px}.nt{font-size:13px;fill:#4a4a44}
+.pbg{fill:#dbe7fd}.pb{fill:#1a56a8}.pt{fill:#0b3a80;font-weight:700;text-decoration:underline}.bt{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}
+.l1{fill:none;stroke:#555;stroke-width:2}.l2o{fill:none;stroke:#555;stroke-width:7}.l2i{fill:none;stroke:#fff;stroke-width:3}
+.d{fill:#fff3c9;stroke:#c07a00;stroke-width:2}.t{fill:#e3f5dd;stroke:#328a2c;stroke-width:2}.dt{font-size:14px;text-anchor:middle}.dn{font-size:13px;text-anchor:middle}
+.c{font-size:16px;font-weight:700;text-anchor:middle;fill:#9c2b20}.k{font-size:15px}.b{font-weight:700}</style><rect width="1440" height="740" fill="#fff"/><path d="M720 336 L720 366" class="l1"/>
+<path d="M720 411 L720 470" class="l1"/>
+<path d="M150 470 L1290 470" class="l1"/>
+<path d="M150 470 L150 520" class="l1"/>
+<path d="M530 470 L530 520" class="l1"/>
+<path d="M910 470 L910 520" class="l1"/>
+<path d="M1290 470 L1290 520" class="l1"/>
+<polygon points="720,358 768,418 672,418" class="t"/><text x="720" y="406" class="dt">is a</text>
+<path d="M260 575 L420 575" class="l1"/>
+<polygon points="290,575 340,545 390,575 340,605" class="d"/><text x="340" y="580" class="dt">handles</text>
+<rect x="267" y="543" width="18" height="20" fill="#fff"/><text x="276" y="559" class="c">M</text>
+<rect x="397" y="543" width="18" height="20" fill="#fff"/><text x="406" y="559" class="c">N</text>
+<path d="M640 575 L720 575" class="l1"/>
+<path d="M720 575 L800 575" class="l2o"/><path d="M720 575 L800 575" class="l2i"/>
+<polygon points="670,575 720,545 770,575 720,605" class="d"/><text x="720" y="580" class="dt">manages</text>
+<rect x="647" y="543" width="18" height="20" fill="#fff"/><text x="656" y="559" class="c">1</text>
+<rect x="777" y="543" width="18" height="20" fill="#fff"/><text x="786" y="559" class="c">N</text>
+<path d="M530 600 L530 680 L910 680" class="l1"/>
+<path d="M910 680 L1290 680 L1290 600" class="l2o"/><path d="M910 680 L1290 680 L1290 600" class="l2i"/>
+<polygon points="860,680 910,650 960,680 910,710" class="d"/><text x="910" y="685" class="dt">manages</text>
+<rect x="539" y="612" width="18" height="20" fill="#fff"/><text x="548" y="628" class="c">1</text>
+<rect x="1299" y="612" width="18" height="20" fill="#fff"/><text x="1308" y="628" class="c">N</text>
+<text x="1130" y="90" class="k b">How to read it</text>
+<rect x="1131" y="106" width="32" height="17" class="pb"/><text x="1147" y="119" class="bt">PK</text>
+<text x="1178" y="120" class="k">Primary key</text>
+<path d="M1130 143 L1164 143" class="l2o"/><path d="M1130 143 L1164 143" class="l2i"/>
+<text x="1178" y="148" class="k">Must take part</text>
+<path d="M1130 171 L1164 171" class="l1"/>
+<text x="1178" y="176" class="k">Taking part is optional</text>
+<text x="1130" y="204" class="k b" fill="#9c2b20">is a</text><text x="1178" y="204" class="k">A type of staff, with the same id</text>
+<rect x="614" y="44" width="220" height="296" class="sh"/><rect x="610" y="40" width="220" height="296" class="e"/><rect x="610" y="40" width="220" height="42" fill="url(#g)"/><text x="622" y="67" class="n">STAFF</text>
+<rect x="616" y="87" width="208" height="23" class="pbg"/>
+<rect x="788" y="90" width="32" height="17" class="pb"/><text x="804" y="103" class="bt">PK</text>
+<text x="626" y="104" class="a pt">staff_id</text>
+<text x="626" y="128" class="a">f_name</text>
+<text x="626" y="152" class="a">l_name</text>
+<text x="626" y="176" class="a">username</text>
+<text x="626" y="200" class="a">password</text>
+<text x="626" y="224" class="a">address</text>
+<text x="626" y="248" class="a">phone</text>
+<text x="626" y="272" class="a">email</text>
+<text x="626" y="296" class="a">joined_on</text>
+<text x="626" y="320" class="a">left_on</text>
+<rect x="44" y="524" width="220" height="80" class="sh"/><rect x="40" y="520" width="220" height="80" class="e"/><rect x="40" y="520" width="220" height="42" fill="url(#g)"/><text x="52" y="547" class="n">ADMIN</text>
+<rect x="46" y="567" width="208" height="23" class="pbg"/>
+<rect x="218" y="570" width="32" height="17" class="pb"/><text x="234" y="583" class="bt">PK</text>
+<text x="56" y="584" class="a pt">admin_id</text>
+<rect x="424" y="524" width="220" height="80" class="sh"/><rect x="420" y="520" width="220" height="80" class="e"/><rect x="420" y="520" width="220" height="42" fill="url(#g)"/><text x="432" y="547" class="n">MANAGER</text>
+<rect x="426" y="567" width="208" height="23" class="pbg"/>
+<rect x="598" y="570" width="32" height="17" class="pb"/><text x="614" y="583" class="bt">PK</text>
+<text x="436" y="584" class="a pt">manager_id</text>
+<rect x="804" y="524" width="220" height="80" class="sh"/><rect x="800" y="520" width="220" height="80" class="e"/><rect x="800" y="520" width="220" height="42" fill="url(#g)"/><text x="812" y="547" class="n">PHARMACIST</text>
+<rect x="806" y="567" width="208" height="23" class="pbg"/>
+<rect x="978" y="570" width="32" height="17" class="pb"/><text x="994" y="583" class="bt">PK</text>
+<text x="816" y="584" class="a pt">pharmacist_id</text>
+<rect x="1184" y="524" width="220" height="80" class="sh"/><rect x="1180" y="520" width="220" height="80" class="e"/><rect x="1180" y="520" width="220" height="42" fill="url(#g)"/><text x="1192" y="547" class="n">CASHIER</text>
+<rect x="1186" y="567" width="208" height="23" class="pbg"/>
+<rect x="1358" y="570" width="32" height="17" class="pb"/><text x="1374" y="583" class="bt">PK</text>
+<text x="1196" y="584" class="a pt">cashier_id</text></svg>
