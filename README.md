@@ -1,8 +1,8 @@
 # Pharmacy Management System
 
-**This was a project for my DBMS (Database Management Systems) course**, done with a teammate.
+**This was a project for my DBMS (Database Management Systems) course.**
 
-It is a relational database and website for running a pharmacy: billing medicines, adding and removing staff, and tracking stock. We designed the first version by hand, from the description through the ER diagram, relational mapping and normalisation. I no longer had the original code, so I rebuilt it from those notes, redesigned the tables to work like a real pharmacy, and added a PHP website with a Windows XP look.
+It is a relational database and website for running a pharmacy: billing medicines, adding and removing staff, and tracking stock. I designed the first version by hand, from the description through the ER diagram, relational mapping and normalisation. I no longer had the original code, so I rebuilt it from those notes, redesigned the tables to work like a real pharmacy, and added a PHP website with a Windows XP look.
 
 ![Admin dashboard](images/dashboard.png)
 
