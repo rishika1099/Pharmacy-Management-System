@@ -8,7 +8,7 @@ It is a relational database and website for running a pharmacy: billing medicine
 
 ## Live demo
 
-https://pharmacy-management-system-ggam.onrender.com
+https://pharmacy-database-management-system.onrender.com
 
 Pick a login on the first page. Each visitor gets their own temporary copy of the sample data. The site sleeps when nobody is using it, so the first visit can take about a minute.
 
