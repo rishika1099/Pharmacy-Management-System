@@ -22,30 +22,38 @@ on_post(function () use ($user, $edits) {
 
 $search = is_string($_GET['q'] ?? null) ? trim($_GET['q']) : '';
 $all = isset($_GET['all']);
-$stock = rows("SELECT m.*, d.drug_name, d.strength, d.form, c.company_name, p.supplier_name, s.f_name || ' ' || s.l_name AS managed_by
-    FROM medicines m JOIN drug d USING (drug_id) JOIN company c USING (company_id) JOIN supplier p USING (supplier_id)
-    JOIN staff s ON s.staff_id = m.phar_id
-    WHERE (instr(lower(d.drug_name), lower(?)) > 0 OR ? = '')" . ($all ? '' : ' AND m.quantity > 0')
-    . ' ORDER BY d.drug_name, d.strength, m.exp_date', [$search, $search]);
+$drugs = rows("SELECT * FROM drug_stock WHERE instr(lower(drug_name), lower(?)) > 0 OR ? = '' ORDER BY drug_name, strength, form", [$search, $search]);
+$batches = [];
+foreach (rows("SELECT m.*, c.company_name, p.supplier_name, s.f_name || ' ' || s.l_name AS managed_by
+    FROM medicines m JOIN company c USING (company_id) JOIN supplier p USING (supplier_id) JOIN staff s ON s.staff_id = m.phar_id"
+    . ($all ? '' : ' WHERE m.quantity > 0') . ' ORDER BY m.exp_date, m.batch_no') as $batch) {
+    $batches[$batch['drug_id']][] = $batch;
+}
 
 page_start('Stock');
 ?>
 <form class="search"><label>Is a drug in stock?<input type="search" name="q" value="<?= e($search) ?>" placeholder="Drug name"></label>
 <label class="check"><input type="checkbox" name="all" value="1"<?= $all ? ' checked' : '' ?>> Include sold out</label><button>Search</button></form>
-<?php if (!$stock): ?><p class="empty">No batch matches that name.</p><?php else: ?>
+<?php if (!$drugs): ?><p class="empty">No drug matches that name.</p><?php else: ?>
 <div class="scroll"><table>
-<thead><tr><th>Batch</th><th>Drug</th><th>Strength</th><th>Form</th><th>Quantity</th><th>Cost per unit</th><th>Status</th><th>Expires</th>
-<th>Company</th><th>Supplier</th><th>Managed by</th></tr></thead><tbody>
-<?php foreach ($stock as $m): ?>
+<thead><tr><th>Batch</th><th>Quantity</th><th>Cost per unit</th><th>Status</th><th>Expires</th>
+<th>Company</th><th>Supplier</th><th>Managed by</th></tr></thead>
+<?php foreach ($drugs as $d): $list = $batches[$d['drug_id']] ?? []; ?>
+<tbody>
+<tr class="group"><th colspan="8" scope="rowgroup"><?= e("{$d['drug_name']} {$d['strength']} {$d['form']}") ?>:
+  <?= e($d['in_stock']) ?> can be sold <small>(<?= count($list) ?> <?= count($list) === 1 ? 'batch' : 'batches' ?>)</small>
+  <?= $d['in_stock'] <= $d['reorder_level'] ? tag('Reorder') : '' ?></th></tr>
+<?php foreach ($list as $m): ?>
 <tr>
   <td><?php if ($user['role'] === 'cashier'): echo e($m['batch_no']); else: ?><a href="batch.php?no=<?= e($m['batch_no']) ?>">Open <?= e($m['batch_no']) ?></a><?php endif ?></td>
-  <td><?= e($m['drug_name']) ?></td><td><?= e($m['strength']) ?></td><td><?= e($m['form']) ?></td>
   <td><?= e($m['quantity']) ?></td><td><?= money($m['cost_per_unit']) ?></td>
   <td><?= tag(match (true) { $m['quantity'] == 0 => 'Sold out', $m['exp_date'] <= date('Y-m-d') => 'Expired', default => $m['status'] }) ?></td>
   <td><?= e($m['exp_date']) ?></td><td><?= e($m['company_name']) ?></td><td><?= e($m['supplier_name']) ?></td><td><?= e($m['managed_by']) ?></td>
 </tr>
 <?php endforeach ?>
-</tbody></table></div>
+</tbody>
+<?php endforeach ?>
+</table></div>
 <?php endif ?>
 <?php if ($edits): ?>
 <form method="post" class="card grid">

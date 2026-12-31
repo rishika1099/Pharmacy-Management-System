@@ -48,6 +48,9 @@ td { border-bottom: 1px solid #e4e2d6; }
 tbody tr:hover { background: #e3ecfd; }
 thead th { background: linear-gradient(#fdfcf7, #ebe8d7 85%, #d6d2c2); border-right: 1px solid #c9c5b4; font-weight: 400; }
 tfoot th { background: #f4f2e8; }
+.group th, .group:hover th { background: #dbe7fd; color: var(--blue-dark); }
+.group small { font-weight: 400; }
+tbody tr:not(.group) td:first-child:has(a) { padding-left: 24px; }
 label { display: block; }
 input, select { display: block; width: 100%; margin-top: 3px; padding: 5px 6px; border: 1px solid #7f9db9; background: #fff; color: var(--ink); font: inherit; }
 button {
