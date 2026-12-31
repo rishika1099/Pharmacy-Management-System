@@ -35,7 +35,7 @@ head('Log in');
 <body class="login">
 <main class="window">
 <?= title_bar('Log On to Pharmacy') ?>
-<div class="banner"><span class="cross" aria-hidden="true">+</span><h1>Pharmacy <small>Management System</small></h1></div>
+<div class="banner"><img src="favicon.svg" alt="" width="44" height="44"><h1>Pharmacy <small>Management System</small></h1></div>
 <form method="post">
   <?php if ($message): ?><p class="flash bad" role="alert"><?= e($message) ?></p><?php endif ?>
   <?= token_field() ?>

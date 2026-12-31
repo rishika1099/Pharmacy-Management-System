@@ -31,7 +31,7 @@ function head(string $title): void
 
 function title_bar(string $title): string
 {
-    return '<div class="titlebar"><span class="cross" aria-hidden="true">+</span><span>' . e($title)
+    return '<div class="titlebar"><img src="favicon.svg" alt="" width="20" height="20"><span>' . e($title)
         . '</span><span class="controls" aria-hidden="true"><i>_</i><i>&#9633;</i><i class="x">&times;</i></span></div>';
 }
 
