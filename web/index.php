@@ -8,18 +8,20 @@ $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_token();
     try {
-        $role = text('position', 'Position', 10);
-        [$table, $key] = staff_table($role);
-        $found = row("SELECT s.staff_id, s.password FROM staff s JOIN $table t ON t.$key = s.staff_id
-            WHERE lower(s.username) = lower(?) AND s.left_on IS NULL", [text('username', 'Username', 20)]);
+        $found = row("SELECT staff_id, password, CASE
+                WHEN staff_id IN (SELECT admin_id FROM admin) THEN 'admin'
+                WHEN staff_id IN (SELECT manager_id FROM manager) THEN 'manager'
+                WHEN staff_id IN (SELECT pharmacist_id FROM pharmacist) THEN 'pharmacist'
+                WHEN staff_id IN (SELECT cashier_id FROM cashier) THEN 'cashier' END AS role
+            FROM staff WHERE lower(username) = lower(?) AND left_on IS NULL", [text('username', 'Username', 20)]);
         // Checking a dummy hash keeps the timing the same for unknown usernames.
         $hash = $found['password'] ?? '$2y$10$4JwaX1f2E1hr9DD483AzlOioW82Pi9gvjmSQwI3Z9oVndy0frx/Ve';
-        if (!password_verify(text('password', 'Password', 70), $hash) || !$found) {
+        if (!password_verify(text('password', 'Password', 70), $hash) || !$found || !$found['role']) {
             throw new RuleError('Invalid login. Try again.');
         }
         session_regenerate_id(true);
         // Keeping the hash means a password change ends every other session.
-        $_SESSION['login'] = ['role' => $role, 'id' => $found['staff_id'], 'password' => $found['password']];
+        $_SESSION['login'] = ['role' => $found['role'], 'id' => $found['staff_id'], 'password' => $found['password']];
         go('dashboard.php');
     } catch (RuleError $error) {
         $message = $error->getMessage();
@@ -39,7 +41,6 @@ head('Log in');
   <?= token_field() ?>
   <?= field('username', 'Username', 'text', 'required autocomplete="username" autofocus') ?>
   <?= field('password', 'Password', 'password', 'required autocomplete="current-password"') ?>
-  <?= choice('position', 'Position', array_map(fn($r) => ['id' => $r, 'label' => ucfirst($r)], ROLES), 'Select position') ?>
   <button>Log in</button>
 <?php if (!$demo): ?>
   <p class="hint">Demo logins are in <code>data.sql</code>.</p>
@@ -58,7 +59,6 @@ document.querySelectorAll('.demo button').forEach(button => button.onclick = () 
   const { form, dataset } = button;
   form.username.value = dataset.name;
   form.password.value = dataset.password;
-  form.position.value = dataset.role;
   form.requestSubmit();
 });
 </script>

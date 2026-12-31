@@ -35,12 +35,18 @@ php -S localhost:8000 -t web
 
 Open http://localhost:8000. The first visit creates `pharmacy.sqlite` from `schema.sql` and `data.sql`. Delete that file to start over. Demo logins are listed at the top of `data.sql`.
 
-| Position | Can do |
-|---|---|
-| Admin | Add, remove and reset logins for all staff, see stock and invoices, browse every table and the ER diagram |
-| Manager | The same for their own pharmacists and cashiers, and see stock and invoices |
-| Pharmacist | Add drugs, companies, suppliers and batches, correct stock, put a batch on hold, verify prescriptions |
-| Cashier | Issue invoices, collect full or part payments, see their own invoices |
+### Positions
+
+Everyone who logs in has one of four positions, and it decides what they can see and change. The website finds your position from your username, so there is nothing to pick when you log in.
+
+| Position | Job | Can do |
+|---|---|---|
+| Admin | Runs the whole system | Add, remove and reset logins for all staff, see stock and invoices, browse every table and the ER diagrams |
+| Manager | Runs a team | The same staff tasks for their own pharmacists and cashiers, and see stock and invoices |
+| Pharmacist | Looks after the medicine | Add drugs, companies, suppliers and batches, correct stock, put a batch on hold, verify prescriptions |
+| Cashier | Looks after the money | Issue invoices, collect full or part payments, see their own invoices |
+
+The jobs are split on purpose. A cashier cannot change stock to hide missing medicine, and a pharmacist cannot take payments. Every sale needs both: a pharmacist verifies the prescription, then a cashier bills it.
 
 An invoice takes stock from the batch that expires first, moving to the next batch if one runs out. Expired batches and batches on hold are never sold. Each batch has a page showing who bought it, for a recall.
 
