@@ -6,6 +6,14 @@ It is a relational database and website for running a pharmacy: billing medicine
 
 ![Admin dashboard](images/dashboard.png)
 
+## Live demo
+
+https://pharmacy-management-system-ggam.onrender.com
+
+Pick a login on the first page. Each visitor gets their own temporary copy of the sample data. The site sleeps when nobody is using it, so the first visit can take about a minute.
+
+It runs from the `Dockerfile`, which sets `DEMO=1`. Without that setting there is one database, and it keeps your changes.
+
 ## Files
 
 | File | What it does |
@@ -15,6 +23,7 @@ It is a relational database and website for running a pharmacy: billing medicine
 | `queries.sql` | Runs each functional requirement and some everyday questions |
 | `web/` | The website pages |
 | `app/` | Shared PHP code, kept outside the public folder |
+| `Dockerfile` | Runs the website online |
 
 ## Run the website
 

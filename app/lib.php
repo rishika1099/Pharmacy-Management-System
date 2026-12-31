@@ -3,14 +3,43 @@
 declare(strict_types=1);
 
 const ROOT = __DIR__ . '/..';
-const DB_FILE = ROOT . '/pharmacy.sqlite';
 const ROLES = ['admin', 'manager', 'pharmacist', 'cashier'];
+const MAX_DEMOS = 500;
+
+// Set DEMO=1 on a public site: each visitor gets their own copy of the sample data.
+define('DEMO', getenv('DEMO') === '1');
 
 /** A broken business rule. The message is shown to the user. */
 class RuleError extends Exception {}
 
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
+
+/** Where this visitor's database is. Demo copies are temporary, and the least recently used are deleted. */
+function db_file(): string
+{
+    if (!DEMO) {
+        return ROOT . '/pharmacy.sqlite';
+    }
+    $folder = sys_get_temp_dir() . '/pharmacy-demo';
+    if (!is_dir($folder)) {
+        @mkdir($folder, 0700);
+    }
+    $file = $folder . '/' . ($_SESSION['demo'] ??= bin2hex(random_bytes(16))) . '.sqlite';
+    $new = !file_exists($file);
+    touch($file);
+    if ($new) {
+        $used = [];
+        foreach (glob($folder . '/*.sqlite') as $copy) {
+            $used[$copy] = (int) @filemtime($copy);
+        }
+        arsort($used);
+        foreach (array_slice(array_keys($used), MAX_DEMOS) as $old) {
+            @unlink($old);
+        }
+    }
+    return $file;
+}
 
 /** Opens the database, building it from schema.sql and data.sql the first time. */
 function db(): PDO
@@ -19,7 +48,7 @@ function db(): PDO
     if ($db) {
         return $db;
     }
-    $db = new PDO('sqlite:' . DB_FILE, null, null, [
+    $db = new PDO('sqlite:' . db_file(), null, null, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);

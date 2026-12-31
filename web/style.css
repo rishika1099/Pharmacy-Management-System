@@ -108,7 +108,9 @@ td details form { display: grid; gap: 8px; width: 240px; padding: 8px 0; white-s
 .banner h1 { margin: 0; color: #fff; font-size: 26px; font-style: italic; }
 .banner small { display: block; font-size: 15px; font-weight: 400; }
 .login form { display: grid; gap: 12px; padding: 18px 20px; }
-.login .flash, .login .hint { margin: 0; }
+.login .flash, .login .hint, .login fieldset { margin: 0; }
+.demo { display: grid; gap: 6px; }
+.demo button { text-align: left; }
 @media (max-width: 760px) {
   body { padding: 0 0 38px; }
   .frame { flex-direction: column; }

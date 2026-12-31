@@ -12,5 +12,8 @@ COPY app app
 COPY images images
 COPY web web
 
-# Build the sample database now, so a problem fails the build and not the first visit.
-RUN php -r 'require "app/lib.php"; db();' && chown -R www-data:www-data .
+# Try building the database now, so a problem fails the build and not the first visit.
+RUN php -r 'require "app/lib.php"; db();' && rm pharmacy.sqlite
+
+# Each visitor gets their own copy of the sample data, in the temporary folder.
+ENV DEMO=1

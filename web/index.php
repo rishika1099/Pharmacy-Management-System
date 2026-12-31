@@ -25,6 +25,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = $error->getMessage();
     }
 }
+// Shown only on the public demo. These match data.sql.
+$demo = DEMO ? ['admin' => ['asha', 'demo-admin-1'], 'manager' => ['neha', 'demo-mgr-1'],
+    'pharmacist' => ['meera', 'demo-ph-1'], 'cashier' => ['ravi', 'demo-cash-1']] : [];
 head('Log in');
 ?>
 <body class="login">
@@ -38,8 +41,28 @@ head('Log in');
   <?= field('password', 'Password', 'password', 'required autocomplete="current-password"') ?>
   <?= choice('position', 'Position', array_map(fn($r) => ['id' => $r, 'label' => ucfirst($r)], ROLES), 'Select position') ?>
   <button>Log in</button>
+<?php if (!$demo): ?>
   <p class="hint">Demo logins are in <code>data.sql</code>.</p>
+<?php else: ?>
+  <fieldset class="demo"><legend>Try the demo</legend>
+  <?php foreach ($demo as $role => [$name, $password]): ?>
+    <button type="button" data-role="<?= $role ?>" data-name="<?= $name ?>" data-password="<?= $password ?>"><b><?= ucfirst($role) ?></b> <?= $name ?> / <?= $password ?></button>
+  <?php endforeach ?>
+    <p class="hint">You get your own copy of the sample data, so change anything you like. It is deleted after a while.</p>
+  </fieldset>
+<?php endif ?>
 </form>
+<?php if ($demo): ?>
+<script>
+document.querySelectorAll('.demo button').forEach(button => button.onclick = () => {
+  const { form, dataset } = button;
+  form.username.value = dataset.name;
+  form.password.value = dataset.password;
+  form.position.value = dataset.role;
+  form.requestSubmit();
+});
+</script>
+<?php endif ?>
 </main>
 </body>
 </html>
